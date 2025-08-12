@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Whole Cake - Pastelería artesanal con los más deliciosos postres y tortas">
+    <title>Whole Cake | Pastelería Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7e22ce',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [role="button"], button, [tabindex="0"] {
+            transition: all 0.2s ease;
+        }
+        [role="button"]:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
+            outline: 2px solid #0ea5e9;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.3);
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        .project-card:hover .project-actions {
+            opacity: 1;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col" id="app">
+    <!-- Skip to content link for screen readers -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:block focus:px-4 focus:py-2 focus:bg-primary-600 focus:text-white focus:absolute focus:top-0 focus:left-0 focus:z-50">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40" role="banner">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-white font-bold">
+                    <span class="sr-only">Whole Cake Logo</span>
+                    <span aria-hidden="true">WC</span>
+                </div>
+                <h1 class="text-xl font-bold text-primary-800">Whole Cake</h1>
+            </div>
+            
+            <nav aria-label="Navegación principal">
+                <ul class="flex space-x-6">
+                    <li><a href="#" class="hover:text-primary-600 focus:text-primary-600 py-2 px-1">Inicio</a></li>
+                    <li><a href="contacto.html" class="hover:text-primary-600 focus:text-primary-600 py-2 px-1">Contacto</a></li>
+                    <li><a href="nosotros.html" class="hover:text-primary-600 focus:text-primary-600 py-2 px-1">Nosotros</a></li>
+                </ul>
+            </nav>
+            
+         
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 pt-8 pb-16" role="main">
+        <div class="container mx-auto px-4">
+            <!-- Welcome Section -->
+            <section aria-labelledby="welcome-heading" class="mb-12">
+                <div class="bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
+                    <div class="md:w-1/2 mb-6 md:mb-0">
+                        <h2 id="welcome-heading" class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Deliciosos postres artesanales</h2>
+                        <p class="text-lg text-gray-700 mb-6">Disfruta de nuestras tortas y pasteles hechos con los ingredientes más frescos y de la mejor calidad.</p>
+                        
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <img src="img/pasteles.jpg" 
+                             alt="Variedad de pasteles y postres artesanales decorados elegantemente" 
+                             class="rounded-xl shadow-lg w-full max-w-md" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section aria-labelledby="projects-heading" class="mb-12">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 id="products-heading" class="text-2xl font-bold text-gray-900">Nuestros Productos</h2>
+                    <div class="flex space-x-3">
+                        <div class="relative">
+                            <button type="button" 
+                                    aria-label="Filtrar proyectos" 
+                                    class="flex items-center space-x-2 bg-white border border-gray-300 py-2 px-4 rounded-lg hover:bg-gray-50 focus:bg-gray-50"
+                                    id="filter-toggle">
+                                <i class="fas fa-filter text-gray-700" aria-hidden="true"></i>
+                                <span>Filtrar</span>
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <button type="button" 
+                                    aria-label="Ordenar proyectos" 
+                                    class="flex items-center space-x-2 bg-white border border-gray-300 py-2 px-4 rounded-lg hover:bg-gray-50 focus:bg-gray-50"
+                                    id="sort-toggle">
+                                <i class="fas fa-sort-amount-down text-gray-700" aria-hidden="true"></i>
+                                <span>Ordenar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="projects-container" role="list">
+                    <!-- Project Card 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow product-card" role="listitem">
+                        <div class="relative">
+                            <img src="img/descargar.jpeg" 
+                                 alt="Diseño de pastel de chocolate" 
+                                 class="w-full h-48 object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                                <div class="project-actions opacity-0 transition-opacity flex justify-end space-x-2">
+                                    <button type="button" 
+                                            aria-label="Editar proyecto Diseño de marca Aurora" 
+                                            class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-800">
+                                        <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" 
+                                            aria-label="Eliminar proyecto Diseño de marca Aurora" 
+                                            class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-800">
+                                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-1">
+                                <a href="#" class="hover:text-primary-600 focus:text-primary-600 focus:underline">Pastel Chocolate</a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-3">Lanzamiento Verano 2025</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                 <span>libre de gluten</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow project-card" role="listitem">
+                        <div class="relative">
+                            <img src="img/descargar (3).jpeg" 
+                                 alt="Pastel fresas con cobertura" 
+                                 class="w-full h-48 object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                                <div class="project-actions opacity-0 transition-opacity flex justify-end space-x-2">
+                                    <button type="button" 
+                                            aria-label="Editar proyecto E-commerce Verde" 
+                                            class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-800">
+                                        <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" 
+                                            aria-label="Eliminar proyecto E-commerce Verde" 
+                                            class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-800">
+                                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-1">
+                                <a href="#" class="hover:text-primary-600 focus:text-primary-600 focus:underline">Pastel fresas con cobertura</a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-3">Lanzamiento Verano 2025</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>libre de gluten</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow project-card" role="listitem">
+                        <div class="relative">
+                            <img src="img/descargar (2).jpeg" 
+                                 alt="Pastel Fresas y moras" 
+                                 class="w-full h-48 object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                                <div class="project-actions opacity-0 transition-opacity flex justify-end space-x-2">
+                                    <button type="button" 
+                                            aria-label="Editar proyecto Campaña Zapatillas" 
+                                            class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-800">
+                                        <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" 
+                                            aria-label="Eliminar proyecto Campaña Zapatillas" 
+                                            class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-800">
+                                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-1">
+                                <a href="#" class="hover:text-primary-600 focus:text-primary-600 focus:underline">Pastel Fresas y moras</a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-3">Lanzamiento Verano 2025</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                 <span>libre de gluten</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow project-card" role="listitem">
+                        <div class="relative">
+                            <img src="img/descargar (1).jpeg" 
+                            alt="Pastel Unicornio"      
+                                 class="w-full h-48 object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                                <div class="project-actions opacity-0 transition-opacity flex justify-end space-x-2">
+                                    <button type="button" 
+                                            aria-label="Editar proyecto Campaña Zapatillas" 
+                                            class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-800">
+                                        <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" 
+                                            aria-label="Eliminar proyecto Campaña Zapatillas" 
+                                            class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-gray-800">
+                                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-1">
+                                <a href="#" class="hover:text-primary-600 focus:text-primary-600 focus:underline">Pastel Unicornio</a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-3">Lanzamiento 2024</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>libre de gluten</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800  py-8" role="contentinfo">
+        <div class="container mx-auto px-4">
+            <div class="mt-2 pt-2 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-300 text-sm mb-4 md:mb-0">© 2023 Whole Cake. Todos los derechos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="https://facebook.com" class="text-gray-300 hover:text-white" aria-label="Facebook">
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://x.com" class="text-gray-300 hover:text-white" aria-label="Twitter">
+                        <i class="fab fa-twitter" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://Instagram.com" class="text-gray-300 hover:text-white" aria-label="Instagram">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal (hidden by default) -->
+    <div id="new-project-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <!-- Modal overlay -->
+            <div class="fixed inset-0 bg-black/30 backdrop-blur-sm" 
+                 aria-label="Cerrar modal" 
+                 tabindex="0"
+                 id="modal-overlay"></div>
+            
+            <!-- Modal content -->
+            <div class="bg-white rounded-2xl shadow-xl w-full max-w-md relative z-10" 
+                 role="document">
+                <!-- Modal header -->
+                <div class="border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                    <h3 class="text-lg font-semibold">Nuevo proyecto</h3>
+                    <button type="button" 
+                            class="text-gray-500 hover:text-gray-700 focus:text-gray-700"
+                            aria-label="Cerrar modal"
+                            id="close-modal">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                
+                <!-- Modal body -->
+                <div class="p-6">
+                    <form id="new-project-form">
+                        <div class="mb-4">
+                            <label for="project-name" class="block text-sm font-medium text-gray-700 mb-1">Nombre del proyecto</label>
+                            <input type="text" 
+                                   id="project-name" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                                   required
+                                   aria-required="true">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="project-description" class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+                            <textarea id="project-description" 
+                                      rows="3" 
+                                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                                      aria-describedby="description-help"></textarea>
+                            <p id="description-help" class="mt-1 text-xs text-gray-500">Opcional. Describe brevemente tu proyecto.</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Plantilla</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="template" value="blank" class="text-primary-600 focus:ring-primary-500" checked>
+                                    <span>En blanco</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="template" value="web-design" class="text-primary-600 focus:ring-primary-500">
+                                    <span>Diseño web</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="template" value="branding" class="text-primary-600 focus:ring-primary-500">
+                                    <span>Branding</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="template" value="marketing" class="text-primary-600 focus:ring-primary-500">
+                                    <span>Campaña</span>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Modal footer -->
+                <div class="border-t border-gray-200 px-6 py-4 flex justify-end space-x-3">
+                    <button type="button" 
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 focus:bg-gray-50"
+                            id="cancel-project">
+                        Cancelar
+                    </button>
+                    <button type="button" 
+                            class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 focus:bg-primary-700 focus:ring-2 focus:ring-primary-300 focus:ring-offset-2"
+                            id="create-project">
+                        Crear proyecto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <!-- JavaScript -->
+    <script>
+        // Accessibility: Ensure focus management
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme toggle functionality
+            const themeToggle = document.getElementById('theme-toggle');
+            themeToggle.addEventListener('click', function() {
+                const html = document.querySelector('html');
+                const isDark = html.classList.contains('dark');
+                
+                if (isDark) {
+                    html.classList.remove('dark');
+                    themeToggle.innerHTML = '<i class="fas fa-moon text-gray-700" aria-hidden="true"></i><span class="sr-only">Cambiar a modo oscuro</span>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    html.classList.add('dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun text-yellow-500" aria-hidden="true"></i><span class="sr-only">Cambiar a modo claro</span>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+
+            // Check for saved theme preference
+            if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.querySelector('html').classList.add('dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun text-yellow-500" aria-hidden="true"></i><span class="sr-only">Cambiar a modo claro</span>';
+            }
+
+            // Modal functionality
+            const modal = document.getElementById('new-project-modal');
+            const modalOverlay = document.getElementById('modal-overlay');
+            const openModalBtn = document.querySelector('main button[aria-label="Crear nuevo proyecto"]');
+            const newProjectBtn = document.querySelector('.project-card:last-child button[aria-label="Crear nuevo proyecto"]');
+            const closeModalBtn = document.getElementById('close-modal');
+            const cancelBtn = document.getElementById('cancel-project');
+
+            function openModal() {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                document.getElementById('project-name').focus();
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+            if (newProjectBtn) newProjectBtn.addEventListener('click', openModal);
+            if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+            if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+            if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // Form submission
+            const createProjectBtn = document.getElementById('create-project');
+            if (createProjectBtn) {
+                createProjectBtn.addEventListener('click', function() {
+                    const form = document.getElementById('new-project-form');
+                    if (form.checkValidity()) {
+                        // Here you would normally submit the form data
+                        alert('Proyecto creado exitosamente!');
+                        form.reset();
+                        closeModal();
+                    } else {
+                        form.reportValidity();
+                    }
+                });
+            }
+
+            // Notifications panel
+            const notificationsToggle = document.getElementById('notifications-toggle');
+            const notificationsPanel = document.getElementById('notifications-panel');
+            
+            notificationsToggle.addEventListener('click', function() {
+                const isExpanded = notificationsToggle.getAttribute('aria-expanded') === 'true';
+                notificationsToggle.setAttribute('aria-expanded', !isExpanded);
+                notificationsPanel.classList.toggle('hidden', isExpanded);
+                
+                // Close other open menus
+                userMenuPanel.classList.add('hidden');
+                userMenuToggle.setAttribute('aria-expanded', 'false');
+            });
+
+            // User menu
+            const userMenuToggle = document.getElementById('user-menu-toggle');
+            const userMenuPanel = document.createElement('div');
+            userMenuPanel.className = 'absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden';
+            userMenuPanel.setAttribute('role', 'menu');
+            userMenuPanel.innerHTML = `
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Mi perfil</a>
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Configuración</a>
+                <div class="border-t border-gray-200"></div>
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Cerrar sesión</a>
+            `;
+            document.getElementById('user-menu').appendChild(userMenuPanel);
+
+            userMenuToggle.addEventListener('click', function() {
+                const isExpanded = userMenuToggle.getAttribute('aria-expanded') === 'true';
+                userMenuToggle.setAttribute('aria-expanded', !isExpanded);
+                userMenuPanel.classList.toggle('hidden', isExpanded);
+                
+                // Close other open menus
+                notificationsPanel.classList.add('hidden');
+                notificationsToggle.setAttribute('aria-expanded', 'false');
+            });
+
+            // Close menus when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!notificationsToggle.contains(e.target) && !notificationsPanel.contains(e.target)) {
+                    notificationsPanel.classList.add('hidden');
+                    notificationsToggle.setAttribute('aria-expanded', 'false');
+                }
+                
+                if (!userMenuToggle.contains(e.target) && !userMenuPanel.contains(e.target)) {
+                    userMenuPanel.classList.add('hidden');
+                    userMenuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Keyboard navigation for accessibility
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab' && !notificationsPanel.classList.contains('hidden')) {
+                    const focusableElements = notificationsPanel.querySelectorAll('a, button, [tabindex="0"]');
+                    if (focusableElements.length > 0) {
+                        if (e.shiftKey && document.activeElement === focusableElements[0]) {
+                            e.preventDefault();
+                            focusableElements[focusableElements.length - 1].focus();
+                        } else if (!e.shiftKey && document.activeElement === focusableElements[focusableElements.length - 1]) {
+                            e.preventDefault();
+                            focusableElements[0].focus();
+                        }
+                    }
+                }
+            });
+
+            // Project cards keyboard navigation
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.setAttribute('tabindex', '0');
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const link = card.querySelector('a');
+                        if (link) link.click();
+                    }
+                });
+            });
+
+            // Skip to content link
+            const skipLink = document.querySelector('a[href="#main-content"]');
+            skipLink.addEventListener('click', function() {
+                document.getElementById('main-content').setAttribute('tabindex', '-1');
+                document.getElementById('main-content').focus();
+            });
+        });
+    </script>
+</body>
+</html>
+
